@@ -10,9 +10,8 @@ class Chatbot:
         Initialize the Chatbot with an OpenAI API key and set up the OpenAI client.
         """
         # Pass the API key directly to OpenAI client
-        os.environ["OPENAI_API_KEY"] = openai_api_key
-        self.llm = ChatOpenAI(model='gpt-4o', temperature=0.1)
-        self.client = OpenAI()
+        self.llm = ChatOpenAI(model='gpt-4o', temperature=0.1, openai_api_key=openai_api_key)
+        self.client = OpenAI(api_key=openai_api_key)
 
     def create_and_get_chat_response(self, vectorstores, user_query):
         """
