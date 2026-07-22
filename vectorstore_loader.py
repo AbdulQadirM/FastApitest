@@ -15,7 +15,7 @@ class VectorStoreLoader:
         Initializes a vector store with OpenAI embeddings.
         """
         embeddings = OpenAIEmbeddings()
-        self.vectorstore = FAISS.load_local(folder_path=folder_path, embeddings=embeddings)
+        self.vectorstore = FAISS.load_local(folder_path=folder_path, embeddings=embeddings, allow_dangerous_deserialization=False)
 
     def get_vectorstore(self):
         """
