@@ -45,4 +45,5 @@ class DocumentUploader:
 
             # Create the FAISS vector store and save locally
             vectorstore = FAISS.from_documents(docs, OpenAIEmbeddings())
+            vectorstore.save_local("faiss_index")
             vectorstore.save_local(folder_path=self.vectorstore_directory)
